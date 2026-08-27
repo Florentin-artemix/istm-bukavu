@@ -1,0 +1,203 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum RoleAdmin {
+  SUPER_ADMIN
+  AGENT_ACADEMIQUE
+}
+
+enum StatutCandidature {
+  EN_ATTENTE
+  VALIDE
+  REJETE
+}
+
+enum Sexe {
+  M
+  F
+}
+
+enum DocumentType {
+  DIPLOME_EXETAT
+  PIECE_IDENTITE
+  PHOTO_PASSEPORT
+  DOCUMENT_OPTIONNEL
+}
+
+model Admin {
+  id                  String               @id @default(uuid())
+  nom                 String
+  prenom              String
+  email               String               @unique
+  passwordHash        String
+  role                RoleAdmin            @default(AGENT_ACADEMIQUE)
+  actif               Boolean              @default(true)
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+
+  sessions            AdminSession[]
+  candidaturesTraitees Candidature[]       @relation("AdminTraitant")
+  auditLogs           AuditLog[]
+
+  @@map("admins")
+}
+
+model AdminSession {
+  id          String    @id @default(uuid())
+  tokenHash   String    @unique
+  adminId     String
+  admin       Admin     @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  expiresAt   DateTime
+  revokedAt   DateTime?
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([adminId])
+  @@map("admin_sessions")
+}
+
+model Filiere {
+  id             String        @id @default(uuid())
+  code           String        @unique
+  nom            String
+  mention        String
+  parcours       String
+  description    String?
+  active         Boolean       @default(true)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  candidatures1  Candidature[] @relation("FiliereChoix1")
+  candidatures2  Candidature[] @relation("FiliereChoix2")
+
+  @@map("filieres")
+}
+
+model Niveau {
+  id             String        @id @default(uuid())
+  code           String        @unique
+  libelle        String
+  ordre          Int           @default(1)
+  actif          Boolean       @default(true)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  candidatures1  Candidature[] @relation("NiveauChoix1")
+  candidatures2  Candidature[] @relation("NiveauChoix2")
+
+  @@map("niveaux")
+}
+
+model Candidature {
+  id                     String            @id @default(uuid())
+  codeSuivi              String            @unique
+
+  // Étape 1 : Identité & Naissance
+  nom                    String
+  postnom                String
+  prenom                 String
+  sexe                   Sexe
+  dateNaissance          DateTime
+  lieuNaissance          String
+  nationalite            String            @default("Congolaise")
+  provinceOrigine        String
+  villeTerritoire        String
+  commune                String
+  quartier               String
+  avenueRue              String
+  numeroMaison           String?
+  typeInscription        String            @default("Nouvelle inscription")
+
+  // Étape 2 : Parcours Scolaire
+  ecoleProvenance        String
+  optionSecondaire       String
+  pourcentageExetat      Float
+  anneeObtentionExetat  String
+
+  // Choix Académiques
+  filiereChoix1Id        String
+  filiereChoix1          Filiere           @relation("FiliereChoix1", fields: [filiereChoix1Id], references: [id])
+  niveauChoix1Id         String
+  niveauChoix1           Niveau            @relation("NiveauChoix1", fields: [niveauChoix1Id], references: [id])
+
+  filiereChoix2Id        String?
+  filiereChoix2          Filiere?          @relation("FiliereChoix2", fields: [filiereChoix2Id], references: [id])
+  niveauChoix2Id         String?
+  niveauChoix2           Niveau?           @relation("NiveauChoix2", fields: [niveauChoix2Id], references: [id])
+
+  // Étape 3 : Filiation & Urgence
+  nomPere                String
+  professionPere         String?
+  nomMere                String
+  professionMere         String?
+  nomTuteur              String
+  telephoneTuteur        String
+  relationTuteur         String
+
+  // Étape 4 : Coordonnées & Motivation
+  email                  String
+  telephone              String
+  adresseResidence       String
+  lettreMotivation       String?           @db.Text
+
+  // Documents
+  documents              CandidatureDocument[]
+
+  // Étape 6 : Statut et Traitement Administratif
+  statut                 StatutCandidature @default(EN_ATTENTE)
+  motifRejet             String?           @db.Text
+  dateTraitement         DateTime?
+  adminTraitantId        String?
+  adminTraitant          Admin?            @relation("AdminTraitant", fields: [adminTraitantId], references: [id])
+
+  createdAt              DateTime          @default(now())
+  updatedAt              DateTime          @updatedAt
+
+  @@index([email])
+  @@index([nom, postnom, prenom])
+  @@index([dateNaissance])
+  @@map("candidatures")
+}
+
+model CandidatureDocument {
+  id             String       @id @default(uuid())
+  candidatureId  String
+  candidature    Candidature  @relation(fields: [candidatureId], references: [id], onDelete: Cascade)
+  type           DocumentType
+  storageKey     String       @unique
+  originalName   String
+  mimeType       String
+  sizeBytes      Int
+  hash           String?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([candidatureId])
+  @@map("candidature_documents")
+}
+
+model AuditLog {
+  id             String    @id @default(uuid())
+  actorAdminId   String?
+  actorAdmin     Admin?    @relation(fields: [actorAdminId], references: [id], onDelete: SetNull)
+  actorType      String    @default("ADMIN") // ADMIN ou SYSTEM
+  action         String
+  resource       String
+  resourceId     String?
+  details        Json?
+  requestId      String?
+  ipAddress      String?
+  createdAt      DateTime  @default(now())
+
+  @@index([actorAdminId])
+  @@index([resource, resourceId])
+  @@map("audit_logs")
+}

@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+.turbo/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Local storage & uploads
+apps/api/uploads/
+apps/api/storage/
+storage/
+backups/
+*.log
+
+# Prisma generated
+prisma/generated/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Test outputs
+coverage/
+cypress/videos/
+cypress/screenshots/
