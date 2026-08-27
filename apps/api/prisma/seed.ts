@@ -198,7 +198,6 @@ async function main() {
       telephone: '+243817123456',
       adresseResidence: 'Bukavu, Nyalukemba N°14',
       lettreMotivation: 'Passionné de soins hospitaliers et d’éthique médicale.',
-      declarationHonneur: true,
       adminTraitantId: superAdmin.id,
       dateTraitement: new Date('2026-08-25T14:30:00Z'),
     },
@@ -238,7 +237,6 @@ async function main() {
       telephone: '+243824567890',
       adresseResidence: 'Bukavu, Panzi',
       lettreMotivation: 'Dévouée à la santé maternelle et infantile.',
-      declarationHonneur: true,
       adminTraitantId: agentAdmin.id,
       dateTraitement: new Date('2026-08-26T09:15:00Z'),
     },
@@ -276,7 +274,6 @@ async function main() {
       telephone: '+243818877665',
       adresseResidence: 'Bukavu, Kadutu',
       lettreMotivation: 'Intéressé par le diagnostic biologique et l’analyse en laboratoire.',
-      declarationHonneur: true,
     },
     {
       codeSuivi: 'ISTM-2026-DEMO04',
@@ -314,7 +311,6 @@ async function main() {
       telephone: '+243821223344',
       adresseResidence: 'Goma, Quartier Mabanga',
       lettreMotivation: 'Combattre la malnutrition chez les enfants au Kivu.',
-      declarationHonneur: true,
     },
     {
       codeSuivi: 'ISTM-2026-DEMO05',
@@ -350,7 +346,6 @@ async function main() {
       telephone: '+243813344556',
       adresseResidence: 'Butembo, Bulengera',
       lettreMotivation: 'Volonté d’apprendre la biologie médicale.',
-      declarationHonneur: true,
       motifRejet:
         'Pourcentage Exetat insuffisant (48%) : le seuil minimal réglementaire d’admissibilité est de 50%.',
       adminTraitantId: superAdmin.id,
@@ -390,7 +385,6 @@ async function main() {
       telephone: '+243825566778',
       adresseResidence: 'Uvira, Mulongwe',
       lettreMotivation: 'Sensibilisation aux épidémies et santé environnementale.',
-      declarationHonneur: true,
       motifRejet:
         'Dossier administratif incomplet : attestation de réussite scolaire non visée par l’Inspection provinciale.',
       adminTraitantId: agentAdmin.id,
