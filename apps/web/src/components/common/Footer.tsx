@@ -10,9 +10,11 @@ export const Footer: React.FC = () => {
           {/* Col 1 : Branding */}
           <div className="space-y-4 md:col-span-1">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">
-                ISTM
-              </div>
+              <img
+                src="/logo-istm.png"
+                alt="Armoiries ISTM-Bukavu"
+                className="w-10 h-10 object-contain rounded-lg bg-white p-0.5 shadow-sm"
+              />
               <span className="text-lg font-bold text-white">ISTM-Bukavu</span>
             </div>
             <p className="text-sm text-slate-400 leading-relaxed">

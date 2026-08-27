@@ -24,9 +24,11 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
             <Menu className="w-6 h-6" />
           </button>
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white">
-              <GraduationCap className="w-5 h-5" />
-            </div>
+            <img
+              src="/logo-istm.png"
+              alt="Logo ISTM"
+              className="w-8 h-8 object-contain rounded-lg bg-white p-0.5"
+            />
             <div>
               <span className="font-extrabold text-sm tracking-tight block leading-none">
                 ISTM-Bukavu

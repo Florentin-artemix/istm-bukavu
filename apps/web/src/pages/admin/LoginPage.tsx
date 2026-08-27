@@ -38,8 +38,12 @@ export const LoginPage: React.FC = () => {
       <div className="w-full max-w-md space-y-8">
         {/* Header */}
         <div className="text-center space-y-3">
-          <div className="w-16 h-16 bg-gradient-to-br from-blue-700 to-indigo-900 rounded-2xl flex items-center justify-center mx-auto shadow-lg">
-            <ShieldCheck className="w-8 h-8 text-white" />
+          <div className="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto shadow-md border border-slate-100 p-2">
+            <img
+              src="/logo-istm.png"
+              alt="Armoiries Officielles ISTM-Bukavu"
+              className="w-full h-full object-contain"
+            />
           </div>
           <h1 className="text-2xl font-extrabold text-slate-900">Espace Administration</h1>
           <p className="text-sm text-slate-500">Secrétariat Académique — ISTM-Bukavu</p>

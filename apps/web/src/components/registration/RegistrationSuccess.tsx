@@ -28,9 +28,11 @@ export const RegistrationSuccess: React.FC<RegistrationSuccessProps> = ({ result
     <div className="max-w-3xl mx-auto space-y-8 py-8 px-4 sm:px-0">
       {/* Header Banner */}
       <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-xl text-center space-y-4">
-        <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto text-emerald-600 shadow-sm animate-bounce">
-          <CheckCircle className="w-10 h-10 stroke-[2.5]" />
-        </div>
+        <img
+          src="/logo-istm.png"
+          alt="Armoiries Officielles ISTM-Bukavu"
+          className="w-16 h-16 object-contain mx-auto drop-shadow-xs"
+        />
 
         <div className="space-y-1">
           <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">

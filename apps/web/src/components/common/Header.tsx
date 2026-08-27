@@ -22,9 +22,11 @@ export const Header: React.FC = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo & Titre */}
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-12 h-12 bg-gradient-to-br from-blue-700 to-indigo-900 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md group-hover:scale-105 transition-transform">
-              ISTM
-            </div>
+            <img
+              src="/logo-istm.png"
+              alt="Armoiries Officielles ISTM-Bukavu"
+              className="w-12 h-12 object-contain rounded-xl shadow-xs group-hover:scale-105 transition-transform bg-white p-0.5 border border-slate-100"
+            />
             <div>
               <span className="block text-lg font-bold text-slate-900 leading-tight">
                 ISTM-Bukavu

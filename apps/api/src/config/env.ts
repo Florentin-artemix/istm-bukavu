@@ -45,6 +45,9 @@ export function validateEnv(): EnvConfig {
     );
   }
 
+  // Assigner explicitement les valeurs par défaut à process.env pour Prisma
+  process.env['DATABASE_URL'] = result.data.DATABASE_URL;
+
   return result.data;
 }
 

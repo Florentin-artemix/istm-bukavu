@@ -62,9 +62,11 @@ export const SidebarAdmin: React.FC<SidebarAdminProps> = ({ isOpen = false, onCl
         {/* Brand Header */}
         <div className="p-6 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center text-white shadow-md">
-              <GraduationCap className="w-6 h-6" />
-            </div>
+            <img
+              src="/logo-istm.png"
+              alt="Armoiries Officielles ISTM-Bukavu"
+              className="w-10 h-10 object-contain rounded-xl bg-white p-0.5 shadow-md"
+            />
             <div>
               <h1 className="font-extrabold text-white text-base tracking-tight">ISTM-Bukavu</h1>
               <p className="text-[11px] text-blue-400 font-medium tracking-wide uppercase">
